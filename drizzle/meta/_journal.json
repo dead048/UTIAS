@@ -8,6 +8,20 @@
       "when": 1788785580464,
       "tag": "0000_initial_users",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1797066736544,
+      "tag": "0001_free_photon",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1797067200591,
+      "tag": "0002_faulty_human_cannonball",
+      "breakpoints": true
     }
   ]
 }
