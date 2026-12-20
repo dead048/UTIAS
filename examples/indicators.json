@@ -1,0 +1,5 @@
+[
+  {"value":"training.example","confidence":88,"tags":["training"],"reputation":"Suspicious"},
+  {"value":"2001:db8:100::1","confidence":92,"tags":["training"]},
+  {"value":"TRAINING.example.","tags":["repeat"]}
+]

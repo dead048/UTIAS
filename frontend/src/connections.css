@@ -1,0 +1,50 @@
+.integrations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+.integrations p,
+.connection small {
+  color: var(--muted);
+  display: block;
+  margin: 5px 0;
+  font-size: 12px;
+}
+.integrations form {
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+.integrations input {
+  flex: 1;
+  min-width: 120px;
+}
+.connection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0 8px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.connection > div:last-child {
+  color: var(--sub);
+  text-align: right;
+}
+.integrations h2,
+.integrations p,
+.connectionNotice {
+  margin-bottom: 14px;
+}
+.connectionNotice {
+  padding: 12px 16px;
+  background: var(--sel);
+  color: var(--accent);
+  border-radius: 7px;
+}
+@media (max-width: 990px) {
+  .integrations {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

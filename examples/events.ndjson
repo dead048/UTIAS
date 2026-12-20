@@ -1,0 +1,2 @@
+{"timestamp":"2026-01-01T12:30:00Z","asset":"training-laptop","dns_query":"training.example","event":"DNS"}
+{"timestamp":"2026-01-01T12:31:00Z","asset":"training-laptop","destination_ip":"192.0.2.42","event":"Firewall"}

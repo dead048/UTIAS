@@ -1,0 +1,4 @@
+value,asset,event,timestamp
+192.0.2.42,WS-TRAINING-01,Firewall connection,2026-01-12T10:33:00Z
+update-sync.example,WS-TRAINING-02,DNS query,2026-01-12T10:34:00Z
+untracked.invalid,WS-TRAINING-02,DNS query,2026-01-12T10:35:00Z

@@ -1,0 +1,62 @@
+x-api: &api
+  build:
+    context: .
+    dockerfile: infrastructure/backend.Dockerfile
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql+psycopg://utias:${DB_PASSWORD:?set DB_PASSWORD}@postgres/utias
+    REDIS_URL: redis://redis:6379/0
+    EMBED_WORKERS: "0"
+  restart: unless-stopped
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: utias
+      POSTGRES_USER: utias
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U utias"]
+      interval: 5s
+      retries: 15
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+      retries: 15
+  backend:
+    <<: *api
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:9000/health/ready')"]
+      interval: 5s
+      retries: 25
+  worker:
+    <<: *api
+    depends_on:
+      backend: {condition: service_healthy}
+    command: ["python","-m","backend.worker","worker"]
+  scheduler:
+    volumes: [backups:/var/lib/utias/backups]
+    <<: *api
+    depends_on:
+      backend: {condition: service_healthy}
+    command: ["python","-m","backend.worker","scheduler"]
+  frontend:
+    build:
+      context: .
+      dockerfile: infrastructure/frontend.Dockerfile
+    depends_on:
+      backend: {condition: service_healthy}
+    ports: ["127.0.0.1:${WEB_PORT:-3000}:80"]
+    healthcheck:
+      test: ["CMD","wget","-Y","off","-q","-O","/dev/null","http://127.0.0.1/health/ready"]
+      interval: 10s
+      retries: 6
+volumes:
+  pgdata:
+  backups:
